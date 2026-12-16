@@ -1,0 +1,49 @@
+{
+  "collections": {
+    "materials": {
+      "create": { "by": ["role:teacher", "admins"], "in": "@key:college" },
+      "update": [
+        {
+          "by": ["role:teacher", "admins"],
+          "fields": ["title", "chapter", "year", "combo", "stream", "subject", "type", "url", "size", "author", "authorId"]
+        }
+      ],
+      "delete": [{ "by": ["role:teacher", "admins"] }]
+    },
+    "notices": {
+      "create": { "by": ["role:teacher", "admins"], "in": "@key:college" },
+      "update": [
+        {
+          "by": ["role:teacher", "admins"],
+          "fields": ["title", "body", "category", "author"]
+        }
+      ],
+      "delete": [{ "by": ["role:teacher", "admins"] }]
+    },
+    "profiles": {
+      "create": { "by": "signed-in", "in": "@key:college", "require": { "userId": "$caller" } },
+      "update": [
+        {
+          "by": "creator",
+          "fields": ["name", "email", "year", "stream", "combo", "subject", "about", "pendingRole"]
+        },
+        {
+          "by": "admins",
+          "fields": ["role", "pendingRole"]
+        }
+      ]
+    },
+    "contacts": {
+      "create": { "by": "signed-in", "require": { "userId": "$caller" } },
+      "update": [
+        { "by": "creator", "fields": ["userId", "phone", "email"] }
+      ]
+    },
+    "class_messages": {
+      "create": { "by": "members", "in": "owner-groups" }
+    },
+    "reports": {
+      "create": { "by": "signed-in", "in": "@key:college" }
+    }
+  }
+}
